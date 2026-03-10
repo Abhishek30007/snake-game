@@ -95,7 +95,7 @@ start_btn.addEventListener('click', () => {
     generateFood(); // Automatically generate first food
     
     clearInterval(gameInterval);
-    gameInterval = setInterval(moveSnake, 1000); // Start the loop
+    gameInterval = setInterval(moveSnake, 500); // Start the loop
 });
 
 // Direction Buttons
