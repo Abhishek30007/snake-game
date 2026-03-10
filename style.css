@@ -1,0 +1,135 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #1a1a1d; 
+}
+
+.game-container {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    padding: 40px;
+    background: #25252b;
+    border-radius: 24px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+    border: 1px solid #333;
+}
+
+/* Play Box with a Red Glow Theme */
+.play_box {
+    position: relative;
+    width: 320px;
+    height: 320px;
+    background-color: #0d1117; 
+    background-image: 
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 20px 20px;
+    border: 1px solid #c93d48; /* Red Border to match snake */
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(230, 57, 70, 0.2);
+}
+
+/* Professional Light Yellow Buttons */
+button {
+    padding: 15px 25px;
+    border: none;
+    border-radius: 10px;
+    background-color: #f9e076; /* Light Yellow */
+    color: #25252b; /* Dark text for contrast */
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: all 0.1s ease;
+    box-shadow: 0 5px 0 #c2a13e; /* Golden Shadow */
+    text-transform: uppercase;
+    min-width: 80px;
+}
+
+button:hover {
+    background-color: #ffeb85;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 0 #c2a13e;
+}
+
+button:active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 #c2a13e;
+}
+
+/* Start Button - Brighter Yellow */
+.snake_start {
+    width: 100%;
+    background-color: #ffcc00; 
+    box-shadow: 0 5px 0 #b38f00;
+    margin-bottom: 20px;
+}
+
+.snake_start:hover {
+    background-color: #ffe066;
+    box-shadow: 0 7px 0 #b38f00;
+}
+
+/* Layout */
+.side-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.score {
+    color: #f9e076;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(249, 224, 118, 0.3);
+}
+
+.directions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.middle-row {
+    display: flex;
+    gap: 12px;
+}
+
+/* --- THE RED SNAKE --- */
+.snake-segment {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-color: #e63946; /* Vibrant Red Body */
+    border-radius: 6px;
+    border: 1px solid #0d1117;
+    box-shadow: 0 0 8px rgba(230, 57, 70, 0.5); /* Red Glow */
+    transition: all 0.1s ease;
+}
+
+/* Red Head (Slightly Brighter) */
+.snake-segment:first-child {
+    background-color: #ff4d4d;
+    box-shadow: 0 0 15px rgba(255, 77, 77, 0.8);
+    z-index: 10;
+}
+
+/* Food - Bright White/Cyan to pop against the red snake */
+.food {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-color: #00fff2; 
+    border-radius: 50%;
+    box-shadow: 0 0 15px #00fff2;
+}
