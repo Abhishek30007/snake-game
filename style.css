@@ -14,23 +14,26 @@ body {
     padding: 16px;
 }
 
+/* ── Game Container ─────────────────────────── */
 .game-container {
     display: flex;
     align-items: center;
-    gap: 50px;
-    padding: 40px;
+    gap: 40px;
+    padding: 30px;
     background: #25252b;
     border-radius: 24px;
-    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
     border: 1px solid #333;
+    max-width: 98vw;
 }
 
-/* ── Play Box ──────────────────────────────── */
+/* ── Play Board ─────────────────────────────── */
+/* Board is always exactly 400px = 20 cells × 20px each */
 .play_box {
     position: relative;
-    /* fluid: fills available space, capped at 320px */
-    width: min(520px, 80vw);
-    height: min(520px, 80vw);
+    width: 400px;
+    height: 400px;
+    flex-shrink: 0;
     background-color: #0d1117;
     background-image:
         linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
@@ -39,10 +42,10 @@ body {
     border: 1px solid #c93d48;
     border-radius: 12px;
     box-shadow: 0 0 20px rgba(230, 57, 70, 0.2);
-    flex-shrink: 0;
+    overflow: hidden;
 }
 
-/* ── Buttons ───────────────────────────────── */
+/* ── Buttons ────────────────────────────────── */
 button {
     padding: 15px 25px;
     border: none;
@@ -56,7 +59,7 @@ button {
     box-shadow: 0 5px 0 #c2a13e;
     text-transform: uppercase;
     min-width: 80px;
-    touch-action: manipulation; /* removes 300ms tap delay on mobile */
+    touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
 }
 
@@ -83,12 +86,11 @@ button:active {
     box-shadow: 0 7px 0 #b38f00;
 }
 
-/* ── Side Panel ────────────────────────────── */
+/* ── Side Panel ─────────────────────────────── */
 .side-panel {
     display: flex;
     flex-direction: column;
     align-items: center;
-    /* prevent panel from squishing the play box */
     flex-shrink: 0;
 }
 
@@ -111,7 +113,7 @@ button:active {
     gap: 12px;
 }
 
-/* ── Snake & Food ──────────────────────────── */
+/* ── Snake & Food ───────────────────────────── */
 .snake-segment {
     position: absolute;
     width: 20px;
@@ -120,7 +122,6 @@ button:active {
     border-radius: 6px;
     border: 1px solid #0d1117;
     box-shadow: 0 0 8px rgba(255, 253, 253, 0.878);
-    transition: all 0.1s ease;
     z-index: 10;
 }
 
@@ -140,116 +141,49 @@ button:active {
 }
 
 /* ══════════════════════════════════════════
-   TABLET  (≤ 900px)
-   Side-by-side but tighter
+   TABLET / SMALL LAPTOP  (≤ 640px)
 ══════════════════════════════════════════ */
-@media (max-width: 900px) {
-    .game-container {
-        gap: 28px;
-        padding: 28px;
-    }
-
-    button {
-        padding: 12px 18px;
-        font-size: 13px;
-        min-width: 64px;
-    }
-
-    .score {
-        font-size: 1.25rem;
-    }
-}
-
-/* ══════════════════════════════════════════
-   MOBILE  (≤ 600px)
-   Stack vertically: score → board → controls
-══════════════════════════════════════════ */
-@media (max-width: 600px) {
-    body {
-        padding: 12px;
-        align-items: flex-start;
-        padding-top: 20px;
-    }
-
+@media (max-width: 640px) {
     .game-container {
         flex-direction: column;
         gap: 20px;
-        padding: 20px 16px;
-        border-radius: 16px;
-        width: 100%;
-        max-width: 400px;
+        padding: 16px 10px;
     }
 
-    /* Move score above the board when stacked */
-    .side-panel {
-        order: 2;           /* controls sit below the board */
-        width: 100%;
-    }
-
+    /* 300px = 15 cells × 20px — tell your JS: GRID_SIZE = 15 */
     .play_box {
-        order: 1;
-        width: 100%;        /* fills the card */
-        height: 0;
-        padding-bottom: 100%; /* perfect square via aspect-ratio trick */
-        border-radius: 8px;
+        width: 300px;
+        height: 300px;
     }
 
-    /* Score row: spread score and a placeholder evenly */
+    .side-panel {
+        width: 100%;
+        order: 2;
+    }
+
     .score {
-        font-size: 1.1rem;
-        margin-bottom: 16px;
-    }
-
-    .snake_start {
-        margin-bottom: 14px;
-    }
-
-    /* D-pad: make buttons a bit larger for fat thumbs */
-    button {
-        padding: 14px 20px;
-        font-size: 15px;
-        min-width: 72px;
-        border-radius: 8px;
-    }
-
-    .directions {
-        gap: 10px;
-    }
-
-    .middle-row {
-        gap: 10px;
+        margin-bottom: 10px;
+        font-size: 1.2rem;
     }
 }
 
 /* ══════════════════════════════════════════
-   TINY  (≤ 360px)
-   Very small phones
+   TINY PHONES  (≤ 340px)
 ══════════════════════════════════════════ */
-@media (max-width: 360px) {
-    .game-container {
-        padding: 14px 10px;
-        gap: 14px;
-    }
-
-    button {
-        padding: 11px 14px;
-        font-size: 13px;
-        min-width: 60px;
-    }
-
-    .score {
-        font-size: 1rem;
+@media (max-width: 340px) {
+    /* 260px = 13 cells × 20px — tell your JS: GRID_SIZE = 13 */
+    .play_box {
+        width: 260px;
+        height: 260px;
     }
 }
 
 /* ══════════════════════════════════════════
    LANDSCAPE MOBILE  (short & wide)
-   Keep board small, shift controls to the side
 ══════════════════════════════════════════ */
 @media (max-height: 500px) and (orientation: landscape) {
     body {
         padding: 8px;
-        align-items: center;
     }
 
     .game-container {
@@ -258,10 +192,10 @@ button:active {
         padding: 16px 20px;
     }
 
+    /* 240px = 12 cells × 20px — tell your JS: GRID_SIZE = 12 */
     .play_box {
-        width: min(240px, 42vh);
-        height: min(240px, 42vh);
-        padding-bottom: 0;   /* reset the mobile padding trick */
+        width: 240px;
+        height: 240px;
     }
 
     .side-panel {
