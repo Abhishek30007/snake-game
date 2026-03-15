@@ -39,6 +39,8 @@ function createSegment(x, y) {
     segment.style.left = x + "px";
     segment.style.top = y + "px";
     // We use PREPEND so the newest segment is the :first-child for your CSS red glow
+    // prepend is used in the HTML ELEMENTS to add the
+    //  new head at the front of the play_box
     play_box.prepend(segment);
     return segment;
 }
@@ -102,7 +104,7 @@ start_btn.addEventListener('click', () => {
     generateFood(); // Automatically generate first food
     
     clearInterval(gameInterval);
-    gameInterval = setInterval(moveSnake, 800); // Started at 150ms for smooth play
+    gameInterval = setInterval(moveSnake, 500); // Started at 150ms for smooth play
 });
 
 // on that particular click the movement of the sanke is given
