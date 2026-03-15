@@ -6,11 +6,12 @@
 }
 
 body {
-    height: 100vh;
+    min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: #1a1a1d; 
+    background-color: #1a1a1d;
+    padding: 16px;
 }
 
 .game-container {
@@ -20,39 +21,43 @@ body {
     padding: 40px;
     background: #25252b;
     border-radius: 24px;
-    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
     border: 1px solid #333;
 }
 
-/* Play Box with a Red Glow Theme */
+/* ── Play Box ──────────────────────────────── */
 .play_box {
     position: relative;
-    width: 320px;
-    height: 320px;
-    background-color: #0d1117; 
-    background-image: 
-        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    /* fluid: fills available space, capped at 320px */
+    width: min(520px, 80vw);
+    height: min(520px, 80vw);
+    background-color: #0d1117;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
     background-size: 20px 20px;
-    border: 1px solid #c93d48; /* Red Border to match snake */
+    border: 1px solid #c93d48;
     border-radius: 12px;
     box-shadow: 0 0 20px rgba(230, 57, 70, 0.2);
+    flex-shrink: 0;
 }
 
-/* Professional Light Yellow Buttons */
+/* ── Buttons ───────────────────────────────── */
 button {
     padding: 15px 25px;
     border: none;
     border-radius: 10px;
-    background-color: #f9e076; /* Light Yellow */
-    color: #25252b; /* Dark text for contrast */
+    background-color: #f9e076;
+    color: #25252b;
     font-size: 14px;
     font-weight: 900;
     cursor: pointer;
     transition: all 0.1s ease;
-    box-shadow: 0 5px 0 #c2a13e; /* Golden Shadow */
+    box-shadow: 0 5px 0 #c2a13e;
     text-transform: uppercase;
     min-width: 80px;
+    touch-action: manipulation; /* removes 300ms tap delay on mobile */
+    -webkit-tap-highlight-color: transparent;
 }
 
 button:hover {
@@ -66,10 +71,9 @@ button:active {
     box-shadow: 0 1px 0 #c2a13e;
 }
 
-/* Start Button - Brighter Yellow */
 .snake_start {
     width: 100%;
-    background-color: #ffcc00; 
+    background-color: #ffcc00;
     box-shadow: 0 5px 0 #b38f00;
     margin-bottom: 20px;
 }
@@ -79,11 +83,13 @@ button:active {
     box-shadow: 0 7px 0 #b38f00;
 }
 
-/* Layout */
+/* ── Side Panel ────────────────────────────── */
 .side-panel {
     display: flex;
     flex-direction: column;
     align-items: center;
+    /* prevent panel from squishing the play box */
+    flex-shrink: 0;
 }
 
 .score {
@@ -105,31 +111,184 @@ button:active {
     gap: 12px;
 }
 
-/* --- THE RED SNAKE --- */
+/* ── Snake & Food ──────────────────────────── */
 .snake-segment {
     position: absolute;
     width: 20px;
     height: 20px;
-    background-color: #e63946; /* Vibrant Red Body */
+    background-color: #56e83c;
     border-radius: 6px;
     border: 1px solid #0d1117;
-    box-shadow: 0 0 8px rgba(230, 57, 70, 0.5); /* Red Glow */
+    box-shadow: 0 0 8px rgba(255, 253, 253, 0.878);
     transition: all 0.1s ease;
-}
-
-/* Red Head (Slightly Brighter) */
-.snake-segment:first-child {
-    background-color: #ff4d4d;
-    box-shadow: 0 0 15px rgba(255, 77, 77, 0.8);
     z-index: 10;
 }
 
-/* Food - Bright White/Cyan to pop against the red snake */
+.snake-segment:first-child {
+    background-color: #3ced57;
+    box-shadow: 0 0 15px rgba(106, 209, 75, 0.8);
+    z-index: 10;
+}
+
 .food {
     position: absolute;
     width: 20px;
     height: 20px;
-    background-color: #00fff2; 
+    background-color: #00fff2;
     border-radius: 50%;
     box-shadow: 0 0 15px #00fff2;
+}
+
+/* ══════════════════════════════════════════
+   TABLET  (≤ 900px)
+   Side-by-side but tighter
+══════════════════════════════════════════ */
+@media (max-width: 900px) {
+    .game-container {
+        gap: 28px;
+        padding: 28px;
+    }
+
+    button {
+        padding: 12px 18px;
+        font-size: 13px;
+        min-width: 64px;
+    }
+
+    .score {
+        font-size: 1.25rem;
+    }
+}
+
+/* ══════════════════════════════════════════
+   MOBILE  (≤ 600px)
+   Stack vertically: score → board → controls
+══════════════════════════════════════════ */
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+        align-items: flex-start;
+        padding-top: 20px;
+    }
+
+    .game-container {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px 16px;
+        border-radius: 16px;
+        width: 100%;
+        max-width: 400px;
+    }
+
+    /* Move score above the board when stacked */
+    .side-panel {
+        order: 2;           /* controls sit below the board */
+        width: 100%;
+    }
+
+    .play_box {
+        order: 1;
+        width: 100%;        /* fills the card */
+        height: 0;
+        padding-bottom: 100%; /* perfect square via aspect-ratio trick */
+        border-radius: 8px;
+    }
+
+    /* Score row: spread score and a placeholder evenly */
+    .score {
+        font-size: 1.1rem;
+        margin-bottom: 16px;
+    }
+
+    .snake_start {
+        margin-bottom: 14px;
+    }
+
+    /* D-pad: make buttons a bit larger for fat thumbs */
+    button {
+        padding: 14px 20px;
+        font-size: 15px;
+        min-width: 72px;
+        border-radius: 8px;
+    }
+
+    .directions {
+        gap: 10px;
+    }
+
+    .middle-row {
+        gap: 10px;
+    }
+}
+
+/* ══════════════════════════════════════════
+   TINY  (≤ 360px)
+   Very small phones
+══════════════════════════════════════════ */
+@media (max-width: 360px) {
+    .game-container {
+        padding: 14px 10px;
+        gap: 14px;
+    }
+
+    button {
+        padding: 11px 14px;
+        font-size: 13px;
+        min-width: 60px;
+    }
+
+    .score {
+        font-size: 1rem;
+    }
+}
+
+/* ══════════════════════════════════════════
+   LANDSCAPE MOBILE  (short & wide)
+   Keep board small, shift controls to the side
+══════════════════════════════════════════ */
+@media (max-height: 500px) and (orientation: landscape) {
+    body {
+        padding: 8px;
+        align-items: center;
+    }
+
+    .game-container {
+        flex-direction: row;
+        gap: 20px;
+        padding: 16px 20px;
+    }
+
+    .play_box {
+        width: min(240px, 42vh);
+        height: min(240px, 42vh);
+        padding-bottom: 0;   /* reset the mobile padding trick */
+    }
+
+    .side-panel {
+        order: 0;
+    }
+
+    .score {
+        font-size: 1rem;
+        margin-bottom: 10px;
+    }
+
+    .snake_start {
+        margin-bottom: 10px;
+        padding: 10px 16px;
+    }
+
+    button {
+        padding: 10px 14px;
+        font-size: 12px;
+        min-width: 56px;
+    }
+
+    .directions {
+        gap: 8px;
+    }
+
+    .middle-row {
+        gap: 8px;
+    }
 }
